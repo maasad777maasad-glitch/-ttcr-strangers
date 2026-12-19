@@ -1,0 +1,109 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TTCR Strangers</title>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;background:#100e1b;color:#fff;
+ font-family:Arial,sans-serif;min-height:100vh;
+ display:flex;justify-content:center;align-items:center;
+ padding:20px;
+}
+.app{
+ width:100%;max-width:440px;min-height:650px;
+ background:#1c1930;border:1px solid #514477;
+ border-radius:24px;padding:24px;
+ box-shadow:0 0 35px #7846aa33;
+}
+header{display:flex;justify-content:space-between;align-items:center}
+.logo{font-size:22px;font-weight:bold;color:#c9a7ff}
+.online{color:#8df0c2;font-size:13px}
+.college{margin-top:25px;color:#bda6e7;font-size:13px}
+h1{font-size:32px;line-height:1.2;margin-top:22px}
+p{color:#bcb6ce;line-height:1.6}
+.stats{display:flex;gap:10px;margin:25px 0}
+.stat{background:#302945;padding:10px;border-radius:12px;font-size:12px}
+button{
+ width:100%;padding:16px;border:0;border-radius:14px;
+ background:linear-gradient(110deg,#a77aff,#d1a2ff);
+ color:#21152e;font-size:16px;font-weight:bold;
+ cursor:pointer;margin-top:12px;
+}
+.secondary{background:#302945;color:white}
+#chat{display:none}
+#messages{
+ height:300px;overflow:auto;background:#141221;
+ border-radius:14px;padding:12px;margin-top:15px;
+}
+.msg{background:#39304f;padding:10px;border-radius:12px;margin:8px 0}
+input{
+ width:100%;padding:15px;border:1px solid #66518b;
+ background:#29243c;color:white;border-radius:12px;
+ margin-top:12px;
+}
+footer{text-align:center;margin-top:35px;color:#9288a8;font-size:12px}
+</style>
+</head>
+<body>
+<div class="app">
+ <section id="home">
+  <header>
+   <div class="logo">✦ TTCR STRANGERS</div>
+   <div class="online">● Online</div>
+  </header>
+  <div class="college">
+   GOVT. TEACHERS' TRAINING COLLEGE, RANGPUR
+  </div>
+  <h1>Talk to a random classmate.</h1>
+  <p>
+   Meet someone new from your college.
+   Chat anonymously and make new connections.
+  </p>
+  <div class="stats">
+   <div class="stat">🔒 Anonymous</div>
+   <div class="stat">💬 Random Chat</div>
+  </div>
+  <button onclick="startChat()">START CHAT</button>
+  <p style="text-align:center;font-size:12px">
+   No registration • No login
+  </p>
+ </section>
+
+ <section id="chat">
+  <header>
+   <div class="logo">Anonymous Chat</div>
+   <div class="online">● Private</div>
+  </header>
+  <p id="status">Chat interface preview</p>
+  <div id="messages">
+   <p>Welcome to TTCR Strangers!</p>
+   <p>Live stranger matching will be enabled after connecting the chat server.</p>
+  </div>
+  <input id="message" placeholder="Your message..." disabled>
+  <button disabled>SEND</button>
+  <button class="secondary" onclick="startChat()">NEXT STRANGER</button>
+  <button class="secondary" onclick="stopChat()">STOP CHAT</button>
+ </section>
+
+ <footer>
+  Developed by Asad | Batch - 13
+ </footer>
+</div>
+<script>
+function startChat(){
+ document.getElementById('home').style.display='none';
+ document.getElementById('chat').style.display='block';
+ document.getElementById('status').innerText=
+ 'Chat server connection is the next setup step.';
+}
+function stopChat(){
+ document.getElementById('chat').style.display='none';
+ document.getElementById('home').style.display='block';
+}
+</script>
+</body>
+</html>
