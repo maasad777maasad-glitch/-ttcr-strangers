@@ -105,5 +105,31 @@ function stopChat(){
  document.getElementById('home').style.display='block';
 }
 </script>
+ <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+<script>
+const SUPABASE_URL = https://eidvwtgpdfrmxdzaadgg.supabase.co/rest/;
+const SUPABASE_KEY = sb_publishable__8UoFm_MJtIv6ChtlRq8FQ_QcxAzPDp;
+
+const supabaseClient = window.supabase.createClient(
+  SUPABASE_URL,
+  SUPABASE_KEY
+);
+
+async function connectSupabase() {
+  const { data, error } =
+    await supabaseClient.auth.signInAnonymously();
+
+  if (error) {
+    console.error("Connection error:", error.message);
+    alert("Connection failed!");
+    return;
+  }
+
+  console.log("Supabase connected successfully!");
+}
+
+connectSupabase();
+</script>
 </body>
 </html>
