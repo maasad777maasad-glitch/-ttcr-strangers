@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -255,8 +254,9 @@ document.getElementById("sendForm").addEventListener("submit",async e=>{
  const {error} = await db.from("chat_messages").insert({
   room_id:roomId,
   sender_token:userId,
+  message:text,
   content:text
- });
+});
 
  sendBtn.disabled = false;
 
